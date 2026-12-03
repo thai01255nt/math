@@ -78,11 +78,17 @@
           "powerline_symbol": "\ue0b0",
           "type": "git",
           "style": "powerline",
-          "foreground": "#073642",
+          "foreground": "#fdf6e3",
+          "background": "#2aa198",
           "foreground_templates": [
-            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#eee8d5{{ end }}"
+            "{{ if or (.Working.Changed) (.Staging.Changed) (gt .Ahead 0) (gt .Behind 0) }}#fdf6e3{{ else }}#073642{{ end }}"
           ],
-          "background": "#b58900"
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#cb4b16{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#dc322f{{ end }}",
+            "{{ if gt .Ahead 0 }}#6c71c4{{ end }}",
+            "{{ if gt .Behind 0 }}#d33682{{ end }}"
+          ]
         }
       ]
     },
