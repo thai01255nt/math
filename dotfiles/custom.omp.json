@@ -6,18 +6,24 @@
       "alignment": "left",
       "segments": [
         {
-          "leading_diamond": "╭─",
-          "template": " {{ .Name }} ",
-          "foreground": "#fdf6e3",
-          "background": "#268bd2",
+          "leading_diamond": "\u256d\u2500\ue0b6",
+          "template": " <b>{{ .Name }}</b> ",
           "type": "shell",
-          "style": "diamond"
+          "style": "diamond",
+          "foreground": "#eee8d5",
+          "foreground_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#073642{{ end }}"
+          ],
+          "background": "#073642",
+          "background_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#eee8d5{{ end }}"
+          ]
         },
         {
           "properties": {
-            "root_icon": ""
+            "root_icon": "\uf292"
           },
-          "powerline_symbol": "",
+          "powerline_symbol": "\ue0b0",
           "foreground": "#fdf6e3",
           "background": "#dc322f",
           "type": "root",
@@ -30,12 +36,18 @@
             "fetch_virtual_env": true,
             "folder_name_fallback": false
           },
-          "template": "{{ if .Venv }}  {{ .Venv }} {{ end }}",
-          "powerline_symbol": "",
-          "foreground": "#fdf6e3",
-          "background": "#6c71c4",
+          "template": "{{ if .Venv }} \ue235 {{ .Venv }} {{ end }}",
+          "powerline_symbol": "\ue0b0",
           "type": "python",
-          "style": "powerline"
+          "style": "powerline",
+          "foreground": "#073642",
+          "foreground_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#eee8d5{{ end }}"
+          ],
+          "background": "#93a1a1",
+          "background_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#586e75{{ end }}"
+          ]
         },
         {
           "properties": {
@@ -44,34 +56,33 @@
             "right_format": "%s",
             "style": "full"
           },
-          "powerline_symbol": "",
+          "powerline_symbol": "\ue0b0",
+          "type": "path",
+          "style": "powerline",
           "foreground": "#fdf6e3",
-          "background": "#586e75",
           "foreground_templates": [
             "{{ if ne .Env.DOTFILES_THEME \"light\" }}#002b36{{ end }}"
           ],
+          "background": "#586e75",
           "background_templates": [
             "{{ if ne .Env.DOTFILES_THEME \"light\" }}#93a1a1{{ end }}"
-          ],
-          "type": "path",
-          "style": "powerline"
+          ]
         },
         {
           "properties": {
-            "branch_icon": " ",
+            "branch_icon": "\ue725 ",
             "fetch_status": true,
             "fetch_upstream_icon": true
           },
-          "template": " {{ .HEAD }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} ",
-          "powerline_symbol": "",
-          "foreground": "#fdf6e3",
-          "background": "#859900",
-          "background_templates": [
-            "{{ if or (.Working.Changed) (.Staging.Changed) }}#b58900{{ end }}",
-            "{{ if or (gt .Ahead 0) (gt .Behind 0) }}#d33682{{ end }}"
-          ],
+          "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }} ",
+          "powerline_symbol": "\ue0b0",
           "type": "git",
-          "style": "powerline"
+          "style": "powerline",
+          "foreground": "#073642",
+          "foreground_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#eee8d5{{ end }}"
+          ],
+          "background": "#b58900"
         }
       ]
     },
@@ -82,28 +93,37 @@
         {
           "properties": {
             "display_package_manager": true,
-            "npm_icon": " <#dc322f></> ",
-            "yarn_icon": " <#268bd2></>"
+            "npm_icon": " \ue5fa ",
+            "yarn_icon": " \uf61a"
           },
-          "leading_diamond": " ",
-          "trailing_diamond": "",
-          "template": " {{ .Full }}{{ if .PackageManagerIcon }}{{ .PackageManagerIcon }}{{ end }}",
-          "foreground": "#859900",
-          "background": "#eee8d5",
-          "background_templates": [
-            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#073642{{ end }}"
-          ],
+          "leading_diamond": " \ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "template": "\ue718 {{ .Full }}{{ if .PackageManagerIcon }}{{ .PackageManagerIcon }}{{ end }}",
           "type": "node",
-          "style": "diamond"
+          "style": "diamond",
+          "foreground": "#073642",
+          "foreground_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#eee8d5{{ end }}"
+          ],
+          "background": "#93a1a1",
+          "background_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#586e75{{ end }}"
+          ]
         },
         {
-          "leading_diamond": " ",
-          "trailing_diamond": "",
-          "template": " 󰃰 {{ .CurrentDate | date .Format }} ",
-          "foreground": "#fdf6e3",
-          "background": "#2aa198",
+          "leading_diamond": " \ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "template": " <b>\udb80\udcf0 {{ .CurrentDate | date .Format }}</b> ",
           "type": "time",
-          "style": "diamond"
+          "style": "diamond",
+          "foreground": "#fdf6e3",
+          "foreground_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#002b36{{ end }}"
+          ],
+          "background": "#586e75",
+          "background_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#93a1a1{{ end }}"
+          ]
         }
       ]
     },
@@ -113,23 +133,26 @@
       "newline": true,
       "segments": [
         {
-          "template": "╰─",
-          "foreground": "#268bd2",
+          "template": "\u2570\u2500",
           "type": "text",
-          "style": "plain"
+          "style": "plain",
+          "foreground": "#073642",
+          "foreground_templates": [
+            "{{ if ne .Env.DOTFILES_THEME \"light\" }}#eee8d5{{ end }}"
+          ]
         },
         {
           "properties": {
             "always_enabled": true
           },
-          "template": "❯ ",
+          "template": "\u276f ",
           "foreground": "#586e75",
+          "type": "status",
+          "style": "plain",
           "foreground_templates": [
             "{{ if gt .Code 0 }}#dc322f{{ end }}",
             "{{ if ne .Env.DOTFILES_THEME \"light\" }}#93a1a1{{ end }}"
-          ],
-          "type": "status",
-          "style": "plain"
+          ]
         }
       ]
     }
