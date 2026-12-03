@@ -1,3 +1,12 @@
+# Light/dark: one switch for fish, oh-my-posh and tmux. On a machine whose terminal
+# uses a light scheme (Solarized Light): echo light > ~/.config/dotfiles-theme
+set -gx DOTFILES_THEME dark
+if test -f ~/.config/dotfiles-theme; and string match -q light <~/.config/dotfiles-theme
+    set -gx DOTFILES_THEME light
+    # Globals shadow the universal colours in fish_variables (kept for dark).
+    fish_config theme choose "Solarized Light"
+end
+
 # Themes
 oh-my-posh init fish | source
 oh-my-posh init fish --config ~/.config/oh-my-posh/custom.omp.json | source

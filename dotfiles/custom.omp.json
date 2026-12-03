@@ -115,6 +115,9 @@
             "text": "\u2570\u2500"
           },
           "foreground": "#21c7c7",
+          "foreground_templates": [
+            "{{ if eq .Env.DOTFILES_THEME \"light\" }}#2aa198{{ end }}"
+          ],
           "type": "text",
           "style": "plain"
         },
@@ -126,6 +129,9 @@
             "prefix": "❯"
           },
           "foreground": "#e0f8ff",
+          "foreground_templates": [
+            "{{ if eq .Env.DOTFILES_THEME \"light\" }}#586e75{{ end }}"
+          ],
           "type": "exit",
           "style": "plain"
         }

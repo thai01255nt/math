@@ -32,6 +32,15 @@ oh-my-posh init fish --config ~/.config/oh-my-posh/custom.omp.json | source
 ### Tmux
 Config is split per environment: `tmux.conf` (common) sources `wsl.conf` / `linux.conf` / `macos.conf`
 (clipboard `copy-command`: clip.exe / wl-copy or xclip / pbcopy).
+Status bar theme: Solarized Dark (`statusline-dark.conf`) by default, Solarized Light
+(`statusline-light.conf`) when the light switch is on (see "Light / dark theme" below).
+### Light / dark theme
+One switch per machine for tmux, fish colours and the oh-my-posh prompt, not in the repo:
+```
+echo light > ~/.config/dotfiles-theme   # terminal uses a light scheme (Solarized Light)
+rm ~/.config/dotfiles-theme             # back to dark (default)
+```
+Then open a new fish and reload tmux (prefix R).
 ```
 # ~/.config/tmux is symlinked from this repo (see "Link dotfiles" below)
 tmux source ~/.config/tmux/tmux.conf
