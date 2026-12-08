@@ -27,8 +27,8 @@ switch $DOTFILES_THEME
         set -g fish_color_comment 928374 --italics
         set -g fish_color_autosuggestion a89984
         set -g fish_color_valid_path --underline
-        set -g fish_color_selection --background=eee0b7
-        set -g fish_color_search_match --background=eee0b7
+        set -g fish_color_selection --background=e6d5ae
+        set -g fish_color_search_match --background=e6d5ae
         set -g fish_color_history_current --bold
         set -g fish_color_cancel --reverse
         set -g fish_color_cwd 6c782e
@@ -40,8 +40,8 @@ switch $DOTFILES_THEME
         set -g fish_pager_color_prefix 654735 --bold --underline
         set -g fish_pager_color_completion 654735
         set -g fish_pager_color_description b47109 --italics
-        set -g fish_pager_color_progress fbf1c7 --background=7c6f64
-        set -g fish_pager_color_selected_background --background=eee0b7
+        set -g fish_pager_color_progress f2e5bc --background=7c6f64
+        set -g fish_pager_color_selected_background --background=e6d5ae
         set omp_config ~/.config/oh-my-posh/gruvbox.omp.json
 end
 

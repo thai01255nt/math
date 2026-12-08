@@ -10,7 +10,7 @@
           "template": " <b>{{ .Name }}</b> ",
           "type": "shell",
           "style": "diamond",
-          "foreground": "#fbf1c7",
+          "foreground": "#f2e5bc",
           "background": "#654735"
         },
         {
@@ -18,7 +18,7 @@
             "root_icon": ""
           },
           "powerline_symbol": "",
-          "foreground": "#fbf1c7",
+          "foreground": "#f2e5bc",
           "background": "#c14a4a",
           "type": "root",
           "style": "powerline"
@@ -35,7 +35,7 @@
           "type": "python",
           "style": "powerline",
           "foreground": "#654735",
-          "background": "#ddccab"
+          "background": "#d5c4a1"
         },
         {
           "properties": {
@@ -47,7 +47,7 @@
           "powerline_symbol": "",
           "type": "path",
           "style": "powerline",
-          "foreground": "#fbf1c7",
+          "foreground": "#f2e5bc",
           "background": "#7c6f64"
         },
         {
@@ -60,7 +60,7 @@
           "powerline_symbol": "",
           "type": "git",
           "style": "powerline",
-          "foreground": "#fbf1c7",
+          "foreground": "#f2e5bc",
           "background": "#4c7a5d",
           "background_templates": [
             "{{ if or (.Working.Changed) (.Staging.Changed) }}#c35e0a{{ end }}",
@@ -87,7 +87,7 @@
           "type": "node",
           "style": "diamond",
           "foreground": "#654735",
-          "background": "#ddccab"
+          "background": "#d5c4a1"
         },
         {
           "leading_diamond": " ",
@@ -95,7 +95,7 @@
           "template": " <b>󰃰 {{ .CurrentDate | date .Format }}</b> ",
           "type": "time",
           "style": "diamond",
-          "foreground": "#fbf1c7",
+          "foreground": "#f2e5bc",
           "background": "#7c6f64"
         }
       ]

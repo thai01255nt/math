@@ -42,10 +42,10 @@ Set-PSReadLineOption -Colors @{
   Error                  = Get-GruvboxColour '#c14a4a'
   Emphasis               = Get-GruvboxColour '#c35e0a' -extra ';1'
   ContinuationPrompt     = Get-GruvboxColour '#928374'
-  Selection              = Get-GruvboxColour '#eee0b7' -Background
+  Selection              = Get-GruvboxColour '#e6d5ae' -Background
   InlinePrediction       = Get-GruvboxColour '#a89984' -extra ';3'
   ListPrediction         = Get-GruvboxColour '#b47109'
-  ListPredictionSelected = Get-GruvboxColour '#eee0b7' -Background
+  ListPredictionSelected = Get-GruvboxColour '#e6d5ae' -Background
 }
 # Fzf
 Import-Module PSFzf

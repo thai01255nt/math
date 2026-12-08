@@ -43,10 +43,11 @@ echo gruvbox > ~/.config/dotfiles-theme # Gruvbox Material Light (as nvim's gruv
 echo light > ~/.config/dotfiles-theme   # Solarized Light
 rm ~/.config/dotfiles-theme             # back to Solarized Dark (default)
 ```
-Windows Terminal scheme "Gruvbox Material Light" (in its settings.json `schemes`):
-background `#FBF1C7`, foreground `#654735`, selection `#EEE0B7`, black `#654735`,
+Windows Terminal scheme "Gruvbox Material Light" (soft background, as nvim's
+gruvbox-material with `gruvbox_material_background = "soft"`; in its settings.json `schemes`):
+background `#F2E5BC`, foreground `#654735`, selection `#E6D5AE`, black `#654735`,
 red `#C14A4A`, green `#6C782E`, yellow `#B47109`, blue `#45707A`, purple `#945E80`,
-cyan `#4C7A5D`, white `#DDCCAB`, brightBlack `#928374`, brightWhite `#F2E5BC`, other
+cyan `#4C7A5D`, white `#D5C4A1`, brightBlack `#928374`, brightWhite `#EBDBB2`, other
 bright colours as the normal ones.
 PowerShell: `powershell/user_profile.ps1` loads `gruvbox.omp.json` from its own folder:
 copy both to `%USERPROFILE%\.config\powershell\` (the profile with CRLF line endings).
