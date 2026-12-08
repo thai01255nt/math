@@ -1,15 +1,52 @@
-# Light/dark: one switch for fish, oh-my-posh and tmux. On a machine whose terminal
-# uses a light scheme (Solarized Light): echo light > ~/.config/dotfiles-theme
+# Theme: one switch for fish, oh-my-posh and tmux, matching the terminal's scheme:
+# echo gruvbox > ~/.config/dotfiles-theme   (Gruvbox Material Light)
+# echo light > ~/.config/dotfiles-theme     (Solarized Light); default dark (Solarized Dark)
 set -gx DOTFILES_THEME dark
-if test -f ~/.config/dotfiles-theme; and string match -q light <~/.config/dotfiles-theme
-    set -gx DOTFILES_THEME light
-    # Globals shadow the universal colours in fish_variables (kept for dark).
-    fish_config theme choose "Solarized Light"
+if test -f ~/.config/dotfiles-theme
+    read -l theme <~/.config/dotfiles-theme
+    contains -- "$theme" light gruvbox; and set -gx DOTFILES_THEME $theme
+end
+# Globals shadow the universal colours in fish_variables (kept for dark).
+set -l omp_config ~/.config/oh-my-posh/custom.omp.json
+switch $DOTFILES_THEME
+    case light
+        fish_config theme choose "Solarized Light"
+    case gruvbox
+        # Gruvbox Material Light, as nvim's gruvbox-material and the PowerShell profile
+        set -g fish_color_normal 654735
+        set -g fish_color_command 6c782e
+        set -g fish_color_keyword c14a4a
+        set -g fish_color_quote 4c7a5d
+        set -g fish_color_redirection c35e0a
+        set -g fish_color_end c35e0a
+        set -g fish_color_operator c35e0a
+        set -g fish_color_error c14a4a
+        set -g fish_color_param 45707a
+        set -g fish_color_option 7c6f64
+        set -g fish_color_escape 945e80
+        set -g fish_color_comment 928374 --italics
+        set -g fish_color_autosuggestion a89984
+        set -g fish_color_valid_path --underline
+        set -g fish_color_selection --background=eee0b7
+        set -g fish_color_search_match --background=eee0b7
+        set -g fish_color_history_current --bold
+        set -g fish_color_cancel --reverse
+        set -g fish_color_cwd 6c782e
+        set -g fish_color_cwd_root c14a4a
+        set -g fish_color_user 6c782e
+        set -g fish_color_host 45707a
+        set -g fish_color_host_remote b47109
+        set -g fish_color_status c14a4a
+        set -g fish_pager_color_prefix 654735 --bold --underline
+        set -g fish_pager_color_completion 654735
+        set -g fish_pager_color_description b47109 --italics
+        set -g fish_pager_color_progress fbf1c7 --background=7c6f64
+        set -g fish_pager_color_selected_background --background=eee0b7
+        set omp_config ~/.config/oh-my-posh/gruvbox.omp.json
 end
 
-# Themes
-oh-my-posh init fish | source
-oh-my-posh init fish --config ~/.config/oh-my-posh/custom.omp.json | source
+# Prompt
+oh-my-posh init fish --config $omp_config | source
 
 set fish_greeting ""
 

@@ -26,20 +26,30 @@ fish_config browse
 oh-my-posh init fish | source
 exec fish
 # For the theme, you can choose another theme
-# custom.omp.json is symlinked from this repo (see "Link dotfiles" below)
-oh-my-posh init fish --config ~/.config/oh-my-posh/custom.omp.json | source
+# custom.omp.json (Solarized) and gruvbox.omp.json are symlinked from this repo (see
+# "Link dotfiles" below); config.fish picks one from the theme switch (see "Theme" below)
+oh-my-posh init fish --config ~/.config/oh-my-posh/gruvbox.omp.json | source
 ```
 ### Tmux
 Config is split per environment: `tmux.conf` (common) sources `wsl.conf` / `linux.conf` / `macos.conf`
 (clipboard `copy-command`: clip.exe / wl-copy or xclip / pbcopy).
-Status bar theme: Solarized Dark (`statusline-dark.conf`) by default, Solarized Light
-(`statusline-light.conf`) when the light switch is on (see "Light / dark theme" below).
-### Light / dark theme
-One switch per machine for tmux, fish colours and the oh-my-posh prompt, not in the repo:
+Status bar theme: `statusline-<theme>.conf` from the theme switch (see "Theme" below):
+Solarized Dark (`statusline-dark.conf`) by default.
+### Theme
+One switch per machine for tmux, fish colours and the oh-my-posh prompt, not in the repo.
+Set the terminal to the matching colour scheme:
 ```
-echo light > ~/.config/dotfiles-theme   # terminal uses a light scheme (Solarized Light)
-rm ~/.config/dotfiles-theme             # back to dark (default)
+echo gruvbox > ~/.config/dotfiles-theme # Gruvbox Material Light (as nvim's gruvbox-material)
+echo light > ~/.config/dotfiles-theme   # Solarized Light
+rm ~/.config/dotfiles-theme             # back to Solarized Dark (default)
 ```
+Windows Terminal scheme "Gruvbox Material Light" (in its settings.json `schemes`):
+background `#FBF1C7`, foreground `#654735`, selection `#EEE0B7`, black `#654735`,
+red `#C14A4A`, green `#6C782E`, yellow `#B47109`, blue `#45707A`, purple `#945E80`,
+cyan `#4C7A5D`, white `#DDCCAB`, brightBlack `#928374`, brightWhite `#F2E5BC`, other
+bright colours as the normal ones.
+PowerShell: `powershell/user_profile.ps1` loads `gruvbox.omp.json` from its own folder:
+copy both to `%USERPROFILE%\.config\powershell\` (the profile with CRLF line endings).
 Then open a new fish and reload tmux (prefix R).
 ```
 # ~/.config/tmux is symlinked from this repo (see "Link dotfiles" below)
@@ -79,6 +89,7 @@ link() { [ -e "$2" ] && [ ! -L "$2" ] && mv "$2" "$B/"; ln -sfn "$1" "$2"; }
 link $R/tmux ~/.config/tmux
 for f in config.fish config-linux.fish config-osx.fish config-windows.fish; do link $R/fish/$f ~/.config/fish/$f; done
 link $R/custom.omp.json ~/.config/oh-my-posh/custom.omp.json
+link $R/gruvbox.omp.json ~/.config/oh-my-posh/gruvbox.omp.json
 link $R/.scripts/ide ~/.local/bin/ide   # tmux pane layout command
 # WSL only (agent-manager notify, see personals/AGENT-MANAGER.md)
 link $R/agent-manager/am-notify ~/.local/bin/am-notify
