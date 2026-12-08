@@ -1,0 +1,130 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "leading_diamond": "╭─",
+          "template": " <b>{{ .Name }}</b> ",
+          "type": "shell",
+          "style": "diamond",
+          "foreground": "#fbf1c7",
+          "background": "#654735"
+        },
+        {
+          "properties": {
+            "root_icon": ""
+          },
+          "powerline_symbol": "",
+          "foreground": "#fbf1c7",
+          "background": "#c14a4a",
+          "type": "root",
+          "style": "powerline"
+        },
+        {
+          "properties": {
+            "display_mode": "context",
+            "fetch_version": false,
+            "fetch_virtual_env": true,
+            "folder_name_fallback": false
+          },
+          "template": "{{ if .Venv }}  {{ .Venv }} {{ end }}",
+          "powerline_symbol": "",
+          "type": "python",
+          "style": "powerline",
+          "foreground": "#654735",
+          "background": "#ddccab"
+        },
+        {
+          "properties": {
+            "enable_hyperlink": true,
+            "folder_format": "%.4s",
+            "right_format": "%s",
+            "style": "full"
+          },
+          "powerline_symbol": "",
+          "type": "path",
+          "style": "powerline",
+          "foreground": "#fbf1c7",
+          "background": "#7c6f64"
+        },
+        {
+          "properties": {
+            "branch_icon": " ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} ",
+          "powerline_symbol": "",
+          "type": "git",
+          "style": "powerline",
+          "foreground": "#fbf1c7",
+          "background": "#4c7a5d",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#c35e0a{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#c14a4a{{ end }}",
+            "{{ if gt .Ahead 0 }}#45707a{{ end }}",
+            "{{ if gt .Behind 0 }}#945e80{{ end }}"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "properties": {
+            "display_package_manager": true,
+            "npm_icon": "  ",
+            "yarn_icon": " "
+          },
+          "leading_diamond": " ",
+          "trailing_diamond": "",
+          "template": " {{ .Full }}{{ if .PackageManagerIcon }}{{ .PackageManagerIcon }}{{ end }}",
+          "type": "node",
+          "style": "diamond",
+          "foreground": "#654735",
+          "background": "#ddccab"
+        },
+        {
+          "leading_diamond": " ",
+          "trailing_diamond": "",
+          "template": " <b>󰃰 {{ .CurrentDate | date .Format }}</b> ",
+          "type": "time",
+          "style": "diamond",
+          "foreground": "#fbf1c7",
+          "background": "#7c6f64"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "template": "╰─",
+          "type": "text",
+          "style": "plain",
+          "foreground": "#654735"
+        },
+        {
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "❯ ",
+          "foreground": "#7c6f64",
+          "type": "status",
+          "style": "plain",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#c14a4a{{ end }}"
+          ]
+        }
+      ]
+    }
+  ],
+  "version": 3
+}
